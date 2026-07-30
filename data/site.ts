@@ -4,11 +4,11 @@
 export const artist = {
   name: "Zeineb Cherif",
   nameAr: "زينب الشريف",
-  tagline: "Chanteuse tunisienne",
+  tagline: "Soprano tunisienne",
   taglineAr: "القناة الرسمية للفنانة التونسية زينب الشريف",
-  bio: "Zeineb Cherif est une chanteuse tunisienne à la voix chaude et lumineuse. Nourrie de tarab et de chant oriental, elle fait revivre les grands airs du répertoire, d'Ahwak aux mouachahat, et écrit son histoire avec des chansons tendres en dialecte tunisien.",
+  bio: "Zeineb Cherif est une soprano tunisienne, formée en musicologie à l'Université de Strasbourg. Nourrie de tarab et de chant oriental, elle fait revivre les grands airs, d'Ahwak aux mouachahat, et écrit ses propres chansons en dialecte tunisien.",
   bioAr:
-    "زينب الشريف مغنّية تونسية بصوت دافئ مشرق. نهلت من الطرب العربي الأصيل والغناء الشرقي الكلاسيكي، فتُحيي على الركح روائع الزمن الجميل، من أهواك إلى الموشحات، وتكتب في الوقت نفسه حكايتها الخاصة بأغانٍ باللهجة التونسية، رقيقة صادقة تصل إلى القلب قبل الأذن، بروحٍ تونسيةٍ أصيلة.",
+    "زينب الشريف مغنّية سوبرانو تونسية، درست علم الموسيقى في جامعة ستراسبورغ. نهلت من الطرب العربي الأصيل والغناء الشرقي الكلاسيكي، فتُحيي روائع الزمن الجميل، من أهواك إلى الموشحات، وتكتب حكايتها الخاصة بأغانٍ باللهجة التونسية، رقيقة صادقة تصل إلى القلب قبل الأذن.",
   // Adresse e-mail de booking : laisser vide pour masquer le bouton e-mail.
   bookingEmail: "",
   // Numéro WhatsApp booking (format international) : laisser vide pour masquer
