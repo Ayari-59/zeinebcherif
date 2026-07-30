@@ -6,9 +6,9 @@ export const artist = {
   nameAr: "زينب الشريف",
   tagline: "Soprano tunisienne",
   taglineAr: "القناة الرسمية للفنانة التونسية زينب الشريف",
-  bio: "Zeineb Cherif est une soprano tunisienne, formée en musicologie à l'Université de Strasbourg. Nourrie de tarab et de chant oriental, elle fait revivre les grands airs, d'Ahwak aux mouachahat, et écrit ses propres chansons en dialecte tunisien.",
+  bio: "Soprano tunisienne formée au chant lyrique, Zeineb Cherif est titulaire d'un master en musicologie de l'Université de Strasbourg. Soliste avec l'Orchestre symphonique tunisien, elle a incarné Mercédès dans Carmen à l'Opéra de Tunis. Un bagage classique qu'elle met au service du tarab, des mouachahat et de ses propres chansons en dialecte tunisien.",
   bioAr:
-    "زينب الشريف مغنّية سوبرانو تونسية، درست علم الموسيقى في جامعة ستراسبورغ. نهلت من الطرب العربي الأصيل والغناء الشرقي الكلاسيكي، فتُحيي روائع الزمن الجميل، من أهواك إلى الموشحات، وتكتب حكايتها الخاصة بأغانٍ باللهجة التونسية، رقيقة صادقة تصل إلى القلب قبل الأذن.",
+    "زينب الشريف سوبرانو تونسية متمكّنة من الغناء الأوبرالي، حاصلة على الماجستير في علم الموسيقى من جامعة ستراسبورغ. غنّت منفردةً مع الأوركسترا السمفونية التونسية، وجسّدت دور مرسيدس في أوبرا كارمن على ركح مسرح أوبرا تونس. ومن هذا الرصيد الكلاسيكي تنهل لمسارٍ فنيّ يمتد من الطرب والموشحات إلى أغانيها الخاصة باللهجة التونسية، بصوتٍ يصل إلى القلب قبل الأذن، وحضورٍ مسرحيٍّ يفيض دفئًا وأصالة.",
   // Adresse e-mail de booking : laisser vide pour masquer le bouton e-mail.
   bookingEmail: "",
   // Numéro WhatsApp booking (format international) : laisser vide pour masquer
