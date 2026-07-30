@@ -122,7 +122,9 @@ export default function Home() {
       <section id="artiste" className="mx-auto max-w-5xl scroll-mt-20 px-4 py-16">
         <SectionTitle frRose="L'artiste" fr="" ar="نبذة عن الفنانة" />
         <div className="grid items-start gap-10 md:grid-cols-2 md:gap-12">
-          <p className="text-lg leading-relaxed text-white/80 md:border-r md:border-rose/20 md:pr-12">
+          {/* Interligne du FR calé sur celui de l'AR (text-xl/2xl × 1.625) pour que
+              les deux colonnes aient exactement la même hauteur rendue. */}
+          <p className="text-lg leading-[32.5px] text-white/80 md:border-r md:border-rose/20 md:pr-12 md:leading-[39px]">
             {artist.bio}
           </p>
           <p dir="rtl" lang="ar" className="font-ar text-xl leading-relaxed text-white/85 md:text-2xl">
