@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زينب الشريف — ألبوم حكايتنا غناية</title>
+<meta name="description" content="الفنانة التونسية زينب الشريف — أول ألبوم رسمي: حكايتنا غناية. الأغاني متوفرة على جميع المنصات الرقمية.">
+<style>
+  :root {
+    --bg: #12060e;
+    --bg-soft: #1d0b17;
+    --card: #241019;
+    --gold: #d9a441;
+    --gold-soft: #edc98a;
+    --rose: #c2496b;
+    --text: #f5ece2;
+    --muted: #b39a8c;
+    --available: #4caf7d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+    background: radial-gradient(circle at 20% 0%, #33101f 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+  header { text-align: center; margin-bottom: 2.5rem; }
+  .flag { font-size: 1.4rem; letter-spacing: .3rem; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: var(--gold);
+    margin: .4rem 0 .2rem;
+  }
+  .subtitle { color: var(--muted); font-size: 1.05rem; }
+  .album-badge {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: .55rem 1.6rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold-soft);
+    font-size: 1.25rem;
+    background: rgba(217, 164, 65, .08);
+  }
+  .intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 620px;
+    margin: 1.4rem auto 0;
+    font-size: .98rem;
+  }
+
+  .platforms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: 1.2rem;
+  }
+  .platforms span {
+    background: var(--bg-soft);
+    border: 1px solid #3a2230;
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    font-size: .85rem;
+    color: var(--gold-soft);
+  }
+
+  ol.tracks { list-style: none; counter-reset: track; display: grid; gap: 1rem; }
+  .track {
+    counter-increment: track;
+    background: var(--card);
+    border: 1px solid #3a2230;
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    transition: transform .2s ease, border-color .2s ease;
+  }
+  .track:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .track-num {
+    width: 2.6rem; height: 2.6rem;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), #7c2547);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .track-num::before { content: counter(track); }
+  .track-title { font-size: 1.25rem; color: var(--gold-soft); font-weight: 700; }
+  .track-lang { font-size: .8rem; color: var(--muted); font-weight: 400; margin-inline-start: .4rem; }
+  .credits { color: var(--muted); font-size: .9rem; margin-top: .15rem; }
+  .credits b { color: var(--text); font-weight: 600; }
+
+  .status {
+    font-size: .78rem;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .status.available { background: rgba(76, 175, 125, .15); color: var(--available); border: 1px solid rgba(76, 175, 125, .4); }
+  .status.soon { background: rgba(217, 164, 65, .12); color: var(--gold); border: 1px solid rgba(217, 164, 65, .4); }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  footer .cta { color: var(--rose); font-size: 1.05rem; margin-bottom: .4rem; }
+  footer .radios { color: var(--gold-soft); }
+
+  @media (max-width: 520px) {
+    .track { grid-template-columns: auto 1fr; }
+    .status { grid-column: 2; justify-self: start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="flag">🇹🇳 🎙️ 🎼</div>
+    <h1>زينب الشريف</h1>
+    <p class="subtitle">الفنانة التونسية — Zeineb Cherif</p>
+    <div class="album-badge">أول ألبوم رسمي : «حكايتنا غناية»</div>
+    <p class="intro">
+      الحمدلله، الفنانة التونسية زينب الشريف تقدم 3 أغاني رسمية تونسية 💯
+      موجودة على جميع المنصات الرقمية.
+    </p>
+    <div class="platforms">
+      <span>#anghami</span>
+      <span>#spotify</span>
+      <span>#deezer</span>
+      <span>#youtubemusic</span>
+      <span>#tiktok</span>
+    </div>
+  </header>
+
+  <ol class="tracks">
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">حكايتنا غناية</div>
+        <div class="credits">
+          كلمات وألحان : <b>زينب الشريف</b><br>
+          توزيع : <b>أمين القلصي</b>
+        </div>
+      </div>
+      <span class="status available">متوفرة</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">سهرت ليالي</div>
+        <div class="credits">
+          كلمات وألحان : <b>زينب الشريف</b><br>
+          توزيع : <b>صفوان عادل سلطان</b>
+        </div>
+      </div>
+      <span class="status available">متوفرة</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">علاش مشيت</div>
+        <div class="credits">
+          كلمات وألحان وتوزيع : <b>زينب الشريف</b>
+        </div>
+      </div>
+      <span class="status available">متوفرة</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">أحكي ياقلبي</div>
+        <div class="credits">
+          كلمات وألحان : <b>زينب الشريف</b><br>
+          توزيع : <b>زياد شقواي</b>
+        </div>
+      </div>
+      <span class="status soon">قريبا</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">سنلتقي <span class="track-lang">(العربية الفصحى)</span></div>
+        <div class="credits">
+          كلمات : <b>خليل الرحيمي</b><br>
+          ألحان وتوزيع : <b>زينب الشريف</b>
+        </div>
+      </div>
+      <span class="status soon">قريبا</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">لاباس</div>
+        <div class="credits">
+          كلمات : <b>رايح المجبري</b><br>
+          ألحان وتوزيع : <b>زينب الشريف</b>
+        </div>
+      </div>
+      <span class="status soon">قريبا</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">هايم فيك</div>
+        <div class="credits">
+          كلمات وألحان وتوزيع : <b>زينب الشريف</b>
+        </div>
+      </div>
+      <span class="status soon">قريبا</span>
+    </li>
+
+    <li class="track">
+      <div class="track-num"></div>
+      <div>
+        <div class="track-title">نبض الهوى <span class="track-lang">(العربية الفصحى)</span></div>
+        <div class="credits">
+          كلمات : <b>عماد الذهبي</b><br>
+          ألحان وتوزيع : <b>زينب الشريف</b>
+        </div>
+      </div>
+      <span class="status soon">قريبا</span>
+    </li>
+
+  </ol>
+
+  <footer>
+    <p class="cta">نزيدوا انتاج ولا يزي ؟ ❤️</p>
+    <p class="radios">Mosaïque FM · Radio IFM · Radio6Tunis</p>
+  </footer>
+
+</div>
+</body>
+</html>
