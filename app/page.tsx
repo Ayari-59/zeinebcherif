@@ -1,21 +1,11 @@
 import Image from "next/image";
+import MusicPlayer from "@/components/MusicPlayer";
 import VideoCard from "@/components/VideoCard";
-import {
-  artist,
-  featuredVideo,
-  platforms,
-  releases,
-  socials,
-  videos,
-} from "@/data/site";
+import { getConfig, listEvents } from "@/lib/db";
+import type { EventItem } from "@/lib/types";
 
-const navLinks = [
-  { href: "#artiste", label: "L'artiste" },
-  { href: "#videos", label: "Vidéos" },
-  { href: "#musique", label: "Musique" },
-  { href: "#ecouter", label: "Écouter" },
-  { href: "#contact", label: "Contact" },
-];
+// Le contenu vient de la base (modifiable via /admin) : rendu à la demande.
+export const dynamic = "force-dynamic";
 
 // Séparateur ornemental : filet rosé avec rosace quadrilobée au centre
 function Ornament() {
@@ -52,15 +42,56 @@ function SectionTitle({ fr, frRose, ar }: { fr: string; frRose: string; ar: stri
   );
 }
 
-export default function Home() {
+// Date d'événement affichée telle que saisie (heure « murale », fuseau neutre)
+function formatEventDate(date: string): string {
+  const d = new Date(`${date.slice(0, 16)}:00Z`);
+  const label = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "UTC",
+  }).format(d);
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+export default async function Home() {
+  const config = await getConfig();
+  const { artist, assets, socials, platforms, videos, releases, music, announcement } = config;
+  const featuredVideo = videos[0];
+
+  const now = new Date();
+  now.setHours(now.getHours() - 24);
+  const cutoff = now.toISOString().slice(0, 16);
+  const upcomingEvents: EventItem[] = config.showEvents
+    ? (await listEvents({ publishedOnly: true })).filter((e) => e.date >= cutoff)
+    : [];
+  const showAgenda = upcomingEvents.length > 0;
+
+  const navLinks = [
+    { href: "#artiste", label: "L'artiste" },
+    { href: "#videos", label: "Vidéos" },
+    { href: "#musique", label: "Musique" },
+    ...(showAgenda ? [{ href: "#agenda", label: "Agenda" }] : []),
+    { href: "#ecouter", label: "Écouter" },
+    { href: "#contact", label: "Contact" },
+  ];
+
   return (
     <main>
       {/* Navigation */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-rose/20 bg-night/80 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <a href="#" className="flex items-baseline gap-3">
+            {assets.logo && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img src={assets.logo} alt={`Logo ${artist.name}`} className="h-10 w-auto self-center" />
+            )}
             <span className="text-lg font-bold tracking-[0.2em] uppercase">
-              <span className="text-rose">Zeineb</span> Cherif
+              <span className="text-rose">{artist.name.split(" ")[0]}</span>{" "}
+              {artist.name.split(" ").slice(1).join(" ")}
             </span>
             <span dir="rtl" className="font-ar hidden text-lg text-rose-light/80 sm:inline">
               {artist.nameAr}
@@ -79,8 +110,8 @@ export default function Home() {
       {/* Hero */}
       <section className="relative flex min-h-svh items-center justify-center overflow-hidden">
         <Image
-          src="/artist.jpg"
-          alt="Zeineb Cherif"
+          src={assets.artistPhoto}
+          alt={artist.name}
           fill
           priority
           className="object-cover object-top opacity-40"
@@ -88,10 +119,16 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/60 to-night" />
         <div className="pattern-oriental absolute inset-0 opacity-40" />
         <div className="relative z-10 px-4 text-center">
-          <p
-            dir="rtl"
-            className="font-ar mb-2 text-4xl text-rose-light drop-shadow-[0_0_24px_rgba(214,138,158,0.35)] sm:text-6xl"
-          >
+          {assets.logo && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={assets.logo}
+              alt=""
+              aria-hidden="true"
+              className="glow-ar mx-auto mb-6 h-28 w-auto sm:h-36"
+            />
+          )}
+          <p dir="rtl" className="glow-ar font-ar mb-2 text-4xl text-rose-light sm:text-6xl">
             {artist.nameAr}
           </p>
           <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
@@ -99,6 +136,28 @@ export default function Home() {
           </h1>
           <p className="mt-4 text-lg text-white/70">{artist.tagline}</p>
           <Ornament />
+          {announcement.enabled && announcement.title && (
+            <a
+              href={announcement.url || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mx-auto mt-6 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-rose/60 bg-rose/10 px-5 py-2.5 backdrop-blur transition hover:bg-rose/20"
+            >
+              <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose" />
+              </span>
+              <span className="font-semibold text-rose-light">{announcement.title}</span>
+              {announcement.titleAr && (
+                <span dir="rtl" className="font-ar text-rose-light/90">
+                  {announcement.titleAr}
+                </span>
+              )}
+              <span className="text-sm text-white/70 transition group-hover:text-rose">
+                Voir l&apos;annonce →
+              </span>
+            </a>
+          )}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#musique"
@@ -106,14 +165,16 @@ export default function Home() {
             >
               Écouter sa musique
             </a>
-            <a
-              href={`https://www.youtube.com/watch?v=${featuredVideo.id}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-rose/40 px-6 py-3 font-semibold text-white transition hover:border-rose hover:text-rose"
-            >
-              Dernier clip : {featuredVideo.title}
-            </a>
+            {featuredVideo && (
+              <a
+                href={`https://www.youtube.com/watch?v=${featuredVideo.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-rose/40 px-6 py-3 font-semibold text-white transition hover:border-rose hover:text-rose"
+              >
+                Dernier clip : {featuredVideo.title}
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -137,13 +198,13 @@ export default function Home() {
       <section id="videos" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
         <SectionTitle frRose="Clips" fr="vidéo" ar="الكليبات" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {videos.map((v) => (
-            <VideoCard key={v.id} {...v} />
+          {videos.map((v, i) => (
+            <VideoCard key={`${v.id}-${i}`} {...v} />
           ))}
         </div>
         <p className="mt-8 text-center">
           <a
-            href={socials.find((s) => s.label === "YouTube")?.url}
+            href={socials.find((s) => s.label === "YouTube")?.url ?? "#"}
             target="_blank"
             rel="noopener noreferrer"
             className="text-rose underline-offset-4 hover:underline"
@@ -160,7 +221,7 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 sm:gap-8">
             {releases.map((r) => (
               <div key={r.title} className="group text-center">
-                <div className="arch overflow-hidden border border-rose/30 shadow-[0_0_30px_rgba(214,138,158,0.08)]">
+                <div className="arch glow-arch overflow-hidden border border-rose/30">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={r.cover}
@@ -181,11 +242,46 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Agenda */}
+      {showAgenda && (
+        <section id="agenda" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16">
+          <SectionTitle frRose="Agenda" fr="" ar="المواعيد" />
+          <ul className="space-y-4">
+            {upcomingEvents.map((e) => (
+              <li
+                key={e.id}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rose/20 bg-night-soft px-5 py-4"
+              >
+                <div>
+                  <p className="text-sm text-rose">{formatEventDate(e.date)}</p>
+                  <p className="text-lg font-semibold">{e.title}</p>
+                  {(e.venue || e.city) && (
+                    <p className="text-white/60">
+                      {[e.venue, e.city].filter(Boolean).join(" — ")}
+                    </p>
+                  )}
+                </div>
+                {e.link && (
+                  <a
+                    href={e.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full bg-rose px-5 py-2 font-semibold text-night transition hover:bg-rose-light"
+                  >
+                    Billets
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Plateformes */}
       <section id="ecouter" className="mx-auto max-w-4xl scroll-mt-20 px-4 py-16 text-center">
         <SectionTitle frRose="Écouter" fr="partout" ar="استمعوا" />
         <p className="mb-8 text-white/70">
-          Retrouvez Zeineb Cherif sur votre plateforme préférée.
+          Retrouvez {artist.name} sur votre plateforme préférée.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
           {platforms.map((p) => (
@@ -208,7 +304,7 @@ export default function Home() {
           <SectionTitle frRose="Contact" fr="& booking" ar="للتواصل والحجز" />
           <p className="mb-8 text-white/70">
             Pour une demande de concert, d&apos;événement privé ou de collaboration,
-            contactez Zeineb via ses réseaux :
+            contactez {artist.name.split(" ")[0]} via ses réseaux :
           </p>
           {artist.whatsapp && (
             <div className="mb-6 flex justify-center">
@@ -251,11 +347,17 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-rose/20 py-10 text-center text-sm text-white/50">
+        {assets.logo && (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img src={assets.logo} alt="" aria-hidden="true" className="mx-auto mb-3 h-12 w-auto opacity-80" />
+        )}
         <p dir="rtl" className="font-ar mb-1 text-base">{artist.taglineAr}</p>
         <p>
           © {new Date().getFullYear()} {artist.name} — Tous droits réservés
         </p>
       </footer>
+
+      {music.enabled && music.url && <MusicPlayer url={music.url} />}
     </main>
   );
 }
