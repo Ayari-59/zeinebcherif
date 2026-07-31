@@ -27,6 +27,34 @@
   }
   .container { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 
+  .hero { text-align: center; margin-bottom: 2.8rem; }
+  .hero-frame {
+    position: relative;
+    border-radius: 20px;
+    padding: 6px;
+    background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
+    box-shadow:
+      0 0 35px rgba(217, 164, 65, .45),
+      0 0 90px rgba(194, 73, 107, .3);
+    animation: glow 3.5s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 35px rgba(217, 164, 65, .45), 0 0 90px rgba(194, 73, 107, .3); }
+    50%      { box-shadow: 0 0 55px rgba(217, 164, 65, .7),  0 0 120px rgba(194, 73, 107, .45); }
+  }
+  .hero video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    background: #000;
+  }
+  .hero-caption {
+    margin-top: .9rem;
+    color: var(--gold-soft);
+    font-size: 1.05rem;
+  }
+
   header { text-align: center; margin-bottom: 2.5rem; }
   .flag { font-size: 1.4rem; letter-spacing: .3rem; }
   h1 {
@@ -124,6 +152,13 @@
 </head>
 <body>
 <div class="container">
+
+  <section class="hero">
+    <div class="hero-frame">
+      <video src="media/couverture.mp4" autoplay muted loop playsinline controls></video>
+    </div>
+    <p class="hero-caption">✨ زينب الشريف — حكايتنا غناية ✨</p>
+  </section>
 
   <header>
     <div class="flag">🇹🇳 🎙️ 🎼</div>

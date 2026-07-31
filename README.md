@@ -22,3 +22,4 @@ Les 3 premiers titres sont disponibles sur toutes les plateformes numériques : 
 ## Fichiers
 
 - `index.html` — page web (RTL, arabe) présentant les titres dans cet ordre, aucune dépendance externe. Ouvrir directement dans un navigateur.
+- `media/couverture.mp4` — vidéo de couverture affichée en haut de la page (lecture automatique, en sourdine, en boucle) dans un cadre lumineux animé.
