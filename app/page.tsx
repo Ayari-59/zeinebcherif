@@ -6,7 +6,7 @@ import { albumAnnouncement } from "@/data/site";
 import { getConfig, listEvents } from "@/lib/db";
 import type { EventItem } from "@/lib/types";
 
-// Le contenu vient de la base (modifiable via /admin) : rendu à la demande.
+// Le contenu vient de la base (modifiable via /darmiled) : rendu à la demande.
 export const dynamic = "force-dynamic";
 
 // Séparateur ornemental : filet rosé avec rosace quadrilobée au centre

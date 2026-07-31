@@ -1,7 +1,7 @@
 import { adminConfigured } from "@/lib/auth";
 import { loginAction } from "../actions";
 
-export const metadata = { title: "Espace admin — Zeineb Cherif" };
+export const metadata = { title: "Darmiled — Zeineb Cherif" };
 
 export default async function LoginPage({
   searchParams,
@@ -15,7 +15,7 @@ export default async function LoginPage({
     <main className="flex min-h-svh items-center justify-center px-4">
       <div className="w-full max-w-sm rounded-2xl border border-rose/25 bg-night-soft p-8">
         <h1 className="mb-1 text-center text-2xl font-bold">
-          Espace <span className="text-rose">admin</span>
+          <span className="text-rose">Darmiled</span>
         </h1>
         <p className="mb-6 text-center text-sm text-white/60">Site de Zeineb Cherif</p>
 
