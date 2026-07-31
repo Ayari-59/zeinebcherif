@@ -69,3 +69,17 @@ body {
 .arch {
   border-radius: 999px 999px 16px 16px;
 }
+
+/* Halo rosé pulsant de l'encadré « قريبا » */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgba(214, 138, 158, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(214, 138, 158, 0.6);
+  }
+}
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import AlbumTeaser from "@/components/AlbumTeaser";
 import MusicPlayer from "@/components/MusicPlayer";
 import VideoCard from "@/components/VideoCard";
+import { albumAnnouncement } from "@/data/site";
 import { getConfig, listEvents } from "@/lib/db";
 import type { EventItem } from "@/lib/types";
 
@@ -135,6 +137,8 @@ export default async function Home() {
             {artist.name}
           </h1>
           <p className="mt-4 text-lg text-white/70">{artist.tagline}</p>
+          {/* Encadré « قريبا » : la vidéo d'annonce de l'album s'ouvre au clic */}
+          <AlbumTeaser {...albumAnnouncement} />
           <Ornament />
           {announcement.enabled && announcement.title && (
             <a

@@ -28,6 +28,14 @@ export const platforms = [
   { label: "YouTube", url: "https://www.youtube.com/@zeinebcherifartiste" },
 ];
 
+// Encadré « قريبا » du héro : annonce du nouvel album, la vidéo s'ouvre au clic.
+export const albumAnnouncement = {
+  labelAr: "قريبا : ألبوم «حكايتنا غناية» 🎼",
+  hintAr: "اضغطوا هنا لمشاهدة الإعلان 🎬",
+  video: "/couverture.mp4",
+  poster: "/couverture-poster.jpg",
+};
+
 // Dernier clip mis en avant sur la page d'accueil.
 export const featuredVideo = {
   id: "mz17aPUtueA",
