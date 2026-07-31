@@ -1,7 +1,7 @@
-import Image from "next/image";
 import VideoCard from "@/components/VideoCard";
 import {
   artist,
+  coverVideo,
   featuredVideo,
   platforms,
   releases,
@@ -76,16 +76,19 @@ export default function Home() {
         </nav>
       </header>
 
-      {/* Hero */}
+      {/* Hero — vidéo de couverture en arrière-plan */}
       <section className="relative flex min-h-svh items-center justify-center overflow-hidden">
-        <Image
-          src="/artist.jpg"
-          alt="Zeineb Cherif"
-          fill
-          priority
-          className="object-cover object-top opacity-40"
+        <video
+          src={coverVideo.src}
+          poster={coverVideo.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label={`Clip ${coverVideo.title} — ${artist.name}`}
+          className="absolute inset-0 h-full w-full object-cover opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/60 to-night" />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/40 via-night/50 to-night" />
         <div className="pattern-oriental absolute inset-0 opacity-40" />
         <div className="relative z-10 px-4 text-center">
           <p
@@ -98,6 +101,9 @@ export default function Home() {
             {artist.name}
           </h1>
           <p className="mt-4 text-lg text-white/70">{artist.tagline}</p>
+          <p dir="rtl" className="font-ar mt-3 text-xl text-rose-light drop-shadow-[0_0_18px_rgba(214,138,158,0.45)]">
+            🎬 الكليب : {coverVideo.titleAr}
+          </p>
           <Ornament />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
