@@ -28,12 +28,12 @@ export const platforms = [
   { label: "YouTube", url: "https://www.youtube.com/@zeinebcherifartiste" },
 ];
 
-// Vidéo de couverture jouée en arrière-plan du héro d'accueil.
-export const coverVideo = {
-  src: "/couverture.mp4",
+// Encadré « قريبا » du héro : annonce du nouvel album, la vidéo s'ouvre au clic.
+export const albumAnnouncement = {
+  labelAr: "قريبا : ألبوم «حكايتنا غناية» 🎼",
+  hintAr: "اضغطوا هنا لمشاهدة الإعلان 🎬",
+  video: "/couverture.mp4",
   poster: "/couverture-poster.jpg",
-  title: "Alech Mchit",
-  titleAr: "علاش مشيت",
 };
 
 // Dernier clip mis en avant sur la page d'accueil.

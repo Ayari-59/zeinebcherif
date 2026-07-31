@@ -27,33 +27,51 @@
   }
   .container { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 
-  .hero { text-align: center; margin-bottom: 2.8rem; }
-  .hero-frame {
-    position: relative;
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 25px rgba(217, 164, 65, .35), 0 0 60px rgba(194, 73, 107, .2); }
+    50%      { box-shadow: 0 0 45px rgba(217, 164, 65, .65), 0 0 100px rgba(194, 73, 107, .4); }
+  }
+
+  /* Fenêtre vidéo ouverte au clic sur l'encadré « قريبا » */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(18, 6, 14, .92);
+    backdrop-filter: blur(4px);
+    padding: 1rem;
+  }
+  .modal.open { display: flex; }
+  .modal-box { width: 100%; max-width: 760px; }
+  .modal-frame {
     border-radius: 20px;
     padding: 6px;
     background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold));
-    box-shadow:
-      0 0 35px rgba(217, 164, 65, .45),
-      0 0 90px rgba(194, 73, 107, .3);
     animation: glow 3.5s ease-in-out infinite;
   }
-  @keyframes glow {
-    0%, 100% { box-shadow: 0 0 35px rgba(217, 164, 65, .45), 0 0 90px rgba(194, 73, 107, .3); }
-    50%      { box-shadow: 0 0 55px rgba(217, 164, 65, .7),  0 0 120px rgba(194, 73, 107, .45); }
-  }
-  .hero video {
+  .modal video {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border-radius: 15px;
     background: #000;
   }
-  .hero-caption {
-    margin-top: .9rem;
+  .modal-caption { text-align: center; margin-top: .9rem; color: var(--gold-soft); font-size: 1.15rem; }
+  .modal-close {
+    display: block;
+    margin: 0 0 .7rem auto;
+    background: none;
+    border: 1px solid rgba(217, 164, 65, .5);
+    border-radius: 999px;
     color: var(--gold-soft);
-    font-size: 1.05rem;
+    font-size: 1.1rem;
+    padding: .35rem .9rem;
+    cursor: pointer;
   }
+  .modal-close:hover { border-color: var(--gold); color: var(--gold); }
 
   header { text-align: center; margin-bottom: 2.5rem; }
   .flag { font-size: 1.4rem; letter-spacing: .3rem; }
@@ -66,13 +84,19 @@
   .album-badge {
     display: inline-block;
     margin-top: 1.2rem;
-    padding: .55rem 1.6rem;
+    padding: .7rem 1.8rem;
     border: 1px solid var(--gold);
     border-radius: 999px;
     color: var(--gold-soft);
     font-size: 1.25rem;
+    font-family: inherit;
     background: rgba(217, 164, 65, .08);
+    cursor: pointer;
+    animation: glow 3.5s ease-in-out infinite;
+    transition: transform .2s ease;
   }
+  .album-badge:hover { transform: scale(1.03); background: rgba(217, 164, 65, .16); }
+  .album-badge small { display: block; font-size: .85rem; color: var(--muted); margin-top: .2rem; }
   .intro {
     text-align: center;
     color: var(--muted);
@@ -153,18 +177,14 @@
 <body>
 <div class="container">
 
-  <section class="hero">
-    <div class="hero-frame">
-      <video src="public/couverture.mp4" poster="public/couverture-poster.jpg" autoplay muted loop playsinline controls></video>
-    </div>
-    <p class="hero-caption">✨ زينب الشريف — حكايتنا غناية ✨</p>
-  </section>
-
   <header>
     <div class="flag">🇹🇳 🎙️ 🎼</div>
     <h1>زينب الشريف</h1>
     <p class="subtitle">الفنانة التونسية — Zeineb Cherif</p>
-    <div class="album-badge">قريبا : ألبوم «حكايتنا غناية» 🎼</div>
+    <button type="button" class="album-badge" id="album-teaser">
+      قريبا : ألبوم «حكايتنا غناية» 🎼
+      <small>اضغطوا هنا لمشاهدة الإعلان 🎬</small>
+    </button>
     <p class="intro">
       الحمدلله، الفنانة التونسية زينب الشريف تقدم 3 أغاني رسمية تونسية 💯
       موجودة على جميع المنصات الرقمية.
@@ -282,5 +302,38 @@
   </footer>
 
 </div>
+
+<!-- Fenêtre d'annonce de l'album, ouverte au clic sur l'encadré « قريبا » -->
+<div class="modal" id="album-modal" role="dialog" aria-modal="true" aria-label="قريبا : ألبوم حكايتنا غناية">
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="album-modal-close">✕ إغلاق</button>
+    <div class="modal-frame">
+      <video id="album-video" src="public/couverture.mp4" poster="public/couverture-poster.jpg" loop controls playsinline preload="none"></video>
+    </div>
+    <p class="modal-caption">قريبا : ألبوم «حكايتنا غناية» 🎼</p>
+  </div>
+</div>
+
+<script>
+  const teaser = document.getElementById('album-teaser');
+  const modal = document.getElementById('album-modal');
+  const video = document.getElementById('album-video');
+  const closeBtn = document.getElementById('album-modal-close');
+
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    video.play();
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    video.pause();
+  }
+  teaser.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+</script>
 </body>
 </html>
