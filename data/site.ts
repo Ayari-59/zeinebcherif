@@ -28,6 +28,14 @@ export const platforms = [
   { label: "YouTube", url: "https://www.youtube.com/@zeinebcherifartiste" },
 ];
 
+// Vidéo de couverture jouée en arrière-plan du héro d'accueil.
+export const coverVideo = {
+  src: "/couverture.mp4",
+  poster: "/couverture-poster.jpg",
+  title: "Alech Mchit",
+  titleAr: "علاش مشيت",
+};
+
 // Dernier clip mis en avant sur la page d'accueil.
 export const featuredVideo = {
   id: "mz17aPUtueA",
