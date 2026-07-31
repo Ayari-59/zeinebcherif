@@ -80,27 +80,75 @@ export async function saveContactAction(formData: FormData): Promise<void> {
   redirect("/darmiled?ok=contact");
 }
 
-// --- Liens (réseaux sociaux et plateformes), un par ligne : "Label | https://url" ---
+// --- Liens (réseaux sociaux et plateformes) : un formulaire par lien ---
 
-function parseLinks(raw: string): LinkItem[] {
-  return raw
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean)
-    .map((line) => {
-      const [label, ...rest] = line.split("|");
-      return { label: (label ?? "").trim(), url: rest.join("|").trim() };
-    })
-    .filter((l) => l.label && l.url);
+function linkListKey(value: string): "socials" | "platforms" | null {
+  return value === "socials" || value === "platforms" ? value : null;
 }
 
-export async function saveLinksAction(formData: FormData): Promise<void> {
+export async function addLinkAction(formData: FormData): Promise<void> {
   await requireAdmin();
-  await saveConfig({
-    socials: parseLinks(String(formData.get("socials") ?? "")),
-    platforms: parseLinks(String(formData.get("platforms") ?? "")),
-  });
-  refresh();
+  const key = linkListKey(String(formData.get("list")));
+  const item: LinkItem = {
+    label: String(formData.get("label") ?? "").trim(),
+    url: String(formData.get("url") ?? "").trim(),
+  };
+  if (key && item.label && item.url) {
+    const items = [...(await getConfig())[key], item];
+    await saveConfig({ [key]: items });
+    refresh();
+  }
+  redirect("/darmiled?ok=liens");
+}
+
+export async function saveLinkAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const key = linkListKey(String(formData.get("list")));
+  const index = Number(formData.get("index"));
+  const item: LinkItem = {
+    label: String(formData.get("label") ?? "").trim(),
+    url: String(formData.get("url") ?? "").trim(),
+  };
+  if (key && item.label && item.url) {
+    const items = [...(await getConfig())[key]];
+    if (index >= 0 && index < items.length) {
+      items[index] = item;
+      await saveConfig({ [key]: items });
+      refresh();
+    }
+  }
+  redirect("/darmiled?ok=liens");
+}
+
+export async function deleteLinkAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const key = linkListKey(String(formData.get("list")));
+  const index = Number(formData.get("index"));
+  if (key) {
+    const items = [...(await getConfig())[key]];
+    if (index >= 0 && index < items.length) {
+      items.splice(index, 1);
+      await saveConfig({ [key]: items });
+      refresh();
+    }
+  }
+  redirect("/darmiled?ok=liens");
+}
+
+export async function moveLinkAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const key = linkListKey(String(formData.get("list")));
+  const index = Number(formData.get("index"));
+  const dir = String(formData.get("dir")); // "up" | "down"
+  if (key) {
+    const items = [...(await getConfig())[key]];
+    const target = dir === "up" ? index - 1 : index + 1;
+    if (index >= 0 && index < items.length && target >= 0 && target < items.length) {
+      [items[index], items[target]] = [items[target], items[index]];
+      await saveConfig({ [key]: items });
+      refresh();
+    }
+  }
   redirect("/darmiled?ok=liens");
 }
 

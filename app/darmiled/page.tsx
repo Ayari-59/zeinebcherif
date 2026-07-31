@@ -2,21 +2,25 @@ import UploadField from "@/components/admin/UploadField";
 import { getConfig, hasDb, listEvents } from "@/lib/db";
 import { THEMES } from "@/lib/themes";
 import {
+  addLinkAction,
   addVideoAction,
   saveAnnouncementAction,
   deleteEventAction,
+  deleteLinkAction,
   deleteVideoAction,
   logoutAction,
+  moveLinkAction,
   moveVideoAction,
   saveArtistAction,
   saveContactAction,
-  saveLinksAction,
+  saveLinkAction,
   saveMusicAction,
   saveThemeAction,
   saveUploadedAssetAction,
   toggleEventsAction,
   upsertEventAction,
 } from "./actions";
+import type { LinkItem } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Darmiled — Zeineb Cherif" };
@@ -34,6 +38,81 @@ function Section({ title, children }: { title: string; children: React.ReactNode
       <h2 className="mb-4 text-xl font-bold text-rose">{title}</h2>
       {children}
     </section>
+  );
+}
+
+// Liste de liens éditable : un formulaire par lien (nom + adresse), plus un
+// formulaire d'ajout. `list` = "socials" ou "platforms".
+function LinkEditor({
+  list,
+  items,
+  addLabel,
+  dbReady,
+}: {
+  list: "socials" | "platforms";
+  items: LinkItem[];
+  addLabel: string;
+  dbReady: boolean;
+}) {
+  return (
+    <div className="space-y-3">
+      {items.map((item, i) => (
+        <form
+          key={`${item.label}-${i}`}
+          action={saveLinkAction}
+          className="flex flex-wrap items-end gap-3 rounded-lg border border-white/10 bg-white/5 p-3"
+        >
+          <input type="hidden" name="list" value={list} />
+          <input type="hidden" name="index" value={i} />
+          <label className="min-w-36 flex-1 space-y-1">
+            <span className="text-sm text-white/60">Nom</span>
+            <input name="label" defaultValue={item.label} className={input} />
+          </label>
+          <label className="min-w-64 flex-[2] space-y-1">
+            <span className="text-sm text-white/60">Lien (https://…)</span>
+            <input name="url" type="url" defaultValue={item.url} className={input} />
+          </label>
+          <div className="flex gap-1">
+            <button type="submit" className={btn} disabled={!dbReady}>
+              Enregistrer
+            </button>
+            <button type="submit" formAction={moveLinkAction} name="dir" value="up" className={btnGhost} disabled={i === 0 || !dbReady} aria-label="Monter">
+              ↑
+            </button>
+            <button type="submit" formAction={moveLinkAction} name="dir" value="down" className={btnGhost} disabled={i === items.length - 1 || !dbReady} aria-label="Descendre">
+              ↓
+            </button>
+            <button
+              type="submit"
+              formAction={deleteLinkAction}
+              className={`${btnGhost} text-red-400 hover:border-red-400 hover:text-red-300`}
+              disabled={!dbReady}
+              aria-label="Supprimer"
+            >
+              ✕
+            </button>
+          </div>
+        </form>
+      ))}
+
+      <form
+        action={addLinkAction}
+        className="flex flex-wrap items-end gap-3 rounded-lg border border-dashed border-white/20 p-3"
+      >
+        <input type="hidden" name="list" value={list} />
+        <label className="min-w-36 flex-1 space-y-1">
+          <span className="text-sm text-white/60">Nom</span>
+          <input name="label" placeholder="Instagram, TikTok…" className={input} />
+        </label>
+        <label className="min-w-64 flex-[2] space-y-1">
+          <span className="text-sm text-white/60">Lien (https://…)</span>
+          <input name="url" type="url" placeholder="https://…" className={input} />
+        </label>
+        <button type="submit" className={btn} disabled={!dbReady}>
+          {addLabel}
+        </button>
+      </form>
+    </div>
   );
 }
 
@@ -178,34 +257,16 @@ export default async function AdminPage({
         </form>
       </Section>
 
-      <Section title="Réseaux sociaux & plateformes d'écoute">
-        <form action={saveLinksAction} className="space-y-4">
-          <label className="block space-y-1">
-            <span className="text-sm text-white/60">
-              Réseaux sociaux — un par ligne, au format <code>Label | https://lien</code>
-            </span>
-            <textarea
-              name="socials"
-              rows={5}
-              defaultValue={config.socials.map((s) => `${s.label} | ${s.url}`).join("\n")}
-              className={`${input} font-mono text-sm`}
-            />
-          </label>
-          <label className="block space-y-1">
-            <span className="text-sm text-white/60">
-              Plateformes d&apos;écoute — même format
-            </span>
-            <textarea
-              name="platforms"
-              rows={5}
-              defaultValue={config.platforms.map((p) => `${p.label} | ${p.url}`).join("\n")}
-              className={`${input} font-mono text-sm`}
-            />
-          </label>
-          <button type="submit" className={btn} disabled={!dbReady}>
-            Enregistrer
-          </button>
-        </form>
+      <Section title="Réseaux sociaux">
+        <p className="mb-4 text-sm text-white/60">
+          Chaque réseau a son propre formulaire : modifie puis « Enregistrer », ou
+          ajoute-en un nouveau en bas. L&apos;ordre d&apos;affichage suit la liste.
+        </p>
+        <LinkEditor list="socials" items={config.socials} addLabel="Ajouter le réseau" dbReady={dbReady} />
+      </Section>
+
+      <Section title="Plateformes d'écoute">
+        <LinkEditor list="platforms" items={config.platforms} addLabel="Ajouter la plateforme" dbReady={dbReady} />
       </Section>
 
       <Section title="Clips — ordre d'affichage">
